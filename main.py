@@ -1,7 +1,7 @@
 import os
-import random
 
 from cg.api import Observation, to_observation_class
+from cg.policy import choose_action
 
 def read_deck_csv() -> list[int]:
     """Read deck.csv.
@@ -35,4 +35,4 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
     
-    return random.sample(list(range(len(obs.select.option))), obs.select.maxCount)  # select randomly
+    return choose_action(obs)
